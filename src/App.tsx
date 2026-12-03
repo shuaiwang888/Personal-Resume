@@ -7,7 +7,7 @@ import {
   Copy,
   MapPin,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile, contactChannels } from '@/data/profile'
 import { earlierProjects } from '@/data/earlierProjects'
 import { works } from '@/data/works'
@@ -97,6 +97,11 @@ function WorkShelf() {
 }
 
 function App() {
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    target?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   useTrackEvent({ type: 'app_loaded' })
   useSectionImpression('hero')
   useSectionImpression('projects')
