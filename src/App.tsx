@@ -10,7 +10,7 @@ import {
 import { useEffect, useState } from 'react'
 import { profile, contactChannels } from '@/data/profile'
 import { earlierProjects } from '@/data/earlierProjects'
-import { works } from '@/data/works'
+import { WorkGallery } from '@/components/works/WorkGallery'
 import { useTrackEvent } from '@/hooks/useTrackEvent'
 import { useSectionImpression } from '@/hooks/useSectionImpression'
 import { trackClick } from '@/lib/api'
@@ -53,46 +53,6 @@ function PdfLink({ section }: { section: string }) {
       <ArrowDownToLine size={16} />
       下载简历 PDF
     </a>
-  )
-}
-
-function WorkShelf() {
-  return (
-    <aside className="featured shelf" aria-label="个人作品选">
-      <div className="feature-head">
-        <h2>个人作品选</h2>
-        <a href="#works">
-          查看项目介绍 <ArrowDown size={14} />
-        </a>
-      </div>
-      <div className="shelf-grid">
-        {works.map((work) => (
-          <a
-            key={work.id}
-            href={work.url}
-            target={work.url.startsWith('#') ? undefined : '_blank'}
-            rel="noreferrer"
-            onClick={() =>
-              trackClick({
-                type: 'cta_click',
-                section: 'hero',
-                label: 'work',
-                work_id: work.id,
-                href: work.url,
-              })
-            }
-          >
-            <small>{work.category}</small>
-            <strong>{work.title}</strong>
-            {work.url.startsWith('#') ? (
-              <ArrowDown size={14} />
-            ) : (
-              <ArrowUpRight size={14} />
-            )}
-          </a>
-        ))}
-      </div>
-    </aside>
   )
 }
 
@@ -140,7 +100,7 @@ function App() {
         </div>
       </header>
       <main id="main">
-        <section id="hero" className="wrap hero">
+        <section id="hero" className="wrap hero portfolio-intro">
           <div className="intro">
             <div className="role">
               <i />
@@ -149,6 +109,8 @@ function App() {
             <h1>
               王帅<span lang="en">Shuai Wang</span>
             </h1>
+          </div>
+          <div className="intro">
             <p>
               我在同花顺负责金融 AI
               的评测标准、评测平台和技能库，帮助团队比较模型版本，把可用的金融能力交付给用户。此前负责企业智能问数产品，从业务指标定义跟到客户交付。
@@ -160,8 +122,8 @@ function App() {
               <PdfLink section="hero" />
             </div>
           </div>
-          <WorkShelf />
         </section>
+        <WorkGallery />
         <section id="projects" className="wrap section">
           <div className="heading">
             <div>
@@ -237,66 +199,6 @@ function App() {
                     {project.result}
                   </p>
                 </details>
-              ))}
-          </div>
-        </section>
-        <section id="works" className="studio">
-          <div className="wrap section">
-            <div className="heading">
-              <div>
-                <p className="kicker" lang="en">
-                  Independent projects
-                </p>
-                <h2>个人作品</h2>
-              </div>
-              <span className="context">
-                {works.length} 个项目 ·{' '}
-                {works.filter((work) => !work.url.startsWith('#')).length}{' '}
-                个在线体验
-              </span>
-            </div>
-            <div className="work-list">
-              {works.map((work) => (
-                <a
-                  className="work"
-                  href={work.url}
-                  key={work.id}
-                  target={work.url.startsWith('#') ? undefined : '_blank'}
-                  rel="noreferrer"
-                  onClick={() =>
-                    trackClick({
-                      type: 'cta_click',
-                      section: 'works',
-                      label: 'try_it',
-                      work_id: work.id,
-                      href: work.url,
-                    })
-                  }
-                >
-                  <div>
-                    <small>
-                      {work.category} ·{' '}
-                      {work.url.startsWith('#') ? '桌面原型' : '在线体验'}
-                    </small>
-                    <h3>{work.title}</h3>
-                  </div>
-                  <p>{work.description}</p>
-                  <span className="open-icon">
-                    <ArrowUpRight size={20} />
-                  </span>
-                </a>
-              ))}
-            </div>
-            {works
-              .filter((work) => work.url.startsWith('#'))
-              .map((work) => (
-                <article className="desktop-note" id={work.id} key={work.id}>
-                  <small>{work.status}</small>
-                  <h3>{work.title} 项目说明</h3>
-                  {work.highlights.map((item) => (
-                    <p key={item}>{item}</p>
-                  ))}
-                </article>
               ))}
           </div>
         </section>

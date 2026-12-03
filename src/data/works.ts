@@ -3,6 +3,8 @@ import type { Work } from './types'
 export const works: Work[] = [
   {
     id: 'fin-workbuddy',
+    screenshotAlt: 'Fin-WorkBuddy 的 macOS 窗口，应用市场列出行情、研究、回测与自动化工具',
+    caption: '在 Mac 上把行情、自选、策略回测和研究笔记放进同一个投研工作台。',
     title: 'Fin-WorkBuddy',
     category: '桌面投研助手',
     status: 'macOS 桌面原型',
@@ -18,6 +20,8 @@ export const works: Work[] = [
   },
   {
     id: 'quant-backtest',
+    screenshotAlt: 'A 股策略研究台的回测页，展示上证指数策略对照、回撤与参数设置',
+    caption: '用同一段 A 股历史行情比较策略的收益和回撤，检验调参是否有效。',
     category: '策略回测',
     title: 'A 股量化回测平台',
     status: '已上线 / Live',
@@ -46,6 +50,8 @@ export const works: Work[] = [
 
   {
     id: 'findatapilot',
+    screenshotAlt: 'FinDataPilot 金融研究工作台，展示公司研究、行业筛选和研究问题输入框',
+    caption: '用中文提出金融问题，就能在同一份分析中核对数据来源、时间和图表。',
     category: '金融取数',
     title: 'FinDataPilot',
     status: '已部署 / Deployed',
@@ -75,6 +81,8 @@ export const works: Work[] = [
 
   {
     id: 'fin-evalops',
+    screenshotAlt: 'Fin-EvalOps 测试集管理界面，展示样本筛选、难度标签与批量评测入口',
+    caption: '按统一标准比较金融智能体的回答，并追查每条回答为什么扣分。',
     category: '智能体评测',
     title: 'Fin-EvalOps',
     status: '已部署 / Deployed',
@@ -105,6 +113,8 @@ export const works: Work[] = [
 
   {
     id: 'ai-chatbot',
+    screenshotAlt: 'AI-Chatbot 知识工作台，左侧管理资料，中央提问，右侧展示检索上下文',
+    caption: '向自己的文档提问，从回答中的引用直接找到原文和页码。',
     category: '文档问答',
     title: 'AI-Chatbot',
     status: '已部署 / Deployed',
@@ -134,6 +144,8 @@ export const works: Work[] = [
   },
   {
     id: 'appstore-blog',
+    screenshotAlt: 'appStore-Blog 的 AI 写作台，左侧输入主题与参考素材，右侧预览输出',
+    caption: '把选题和参考资料整理成可继续编辑的 Markdown 技术文章。',
     category: '技术写作',
     title: 'appStore-Blog',
     status: '已部署',
