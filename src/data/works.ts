@@ -2,7 +2,23 @@ import type { Work } from './types'
 
 export const works: Work[] = [
   {
+    id: 'fin-workbuddy',
+    title: 'Fin-WorkBuddy',
+    category: '桌面投研助手',
+    status: 'macOS 桌面原型',
+    year: '2026',
+    accentColor: '#9cbfa6',
+    description: '把行情、自选股、问财技能和策略回测放进同一个 macOS 桌面工作台，支持将研究过程保存为 Markdown 报告。',
+    highlights: [
+      '行情与自选共用同一份股票列表，区分报价时间、披露日期和读取时间。刷新失败会保留上次结果并提示状态。',
+      '在前段行情上选择策略参数，再固定参数到后段行情复验。对话、回测和定时生成的自选快照均可归档、导出。',
+    ],
+    tech: ['Tauri', 'Rust'],
+    url: '#fin-workbuddy',
+  },
+  {
     id: 'quant-backtest',
+    category: '策略回测',
     title: 'A 股量化回测平台',
     status: '已上线 / Live',
     year: '2026',
@@ -30,6 +46,7 @@ export const works: Work[] = [
 
   {
     id: 'findatapilot',
+    category: '金融取数',
     title: 'FinDataPilot',
     status: '已部署 / Deployed',
     year: '2026',
@@ -58,6 +75,7 @@ export const works: Work[] = [
 
   {
     id: 'fin-evalops',
+    category: '智能体评测',
     title: 'Fin-EvalOps',
     status: '已部署 / Deployed',
     year: '2026',
@@ -87,6 +105,7 @@ export const works: Work[] = [
 
   {
     id: 'ai-chatbot',
+    category: '文档问答',
     title: 'AI-Chatbot',
     status: '已部署 / Deployed',
     year: '2026',
@@ -115,6 +134,7 @@ export const works: Work[] = [
   },
   {
     id: 'appstore-blog',
+    category: '技术写作',
     title: 'appStore-Blog',
     status: '已部署',
     year: '2026',

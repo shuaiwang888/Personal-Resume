@@ -18,33 +18,26 @@ import { trackClick } from '@/lib/api'
 const base = import.meta.env.BASE_URL
 const cases = [
   {
-    label: '模型评测',
+    label: '评测标准',
     title: '金融 Benchmark',
-    body: '整理取数、分析、多模态等 16 类业务题目。比较四个模型时统一准确率分母，保留失败与待评样本，复核评分与理由矛盾的记录。',
-    figure: '18,264',
-    unit: '道评测题',
+    body: '负责业务测试集整合与评分校准。统一四个模型的准确率分母，将失败、待评样本计入总题数，使各模型的正确率可以直接比较。',
+    result:
+      '交付 16 类、18,264 道题的四模型对比表。一次一致性筛查覆盖 70,632 条评测记录，复核后修订 28 条评分或理由。',
   },
   {
     label: '平台产品',
     title: 'Aime Evals',
-    body: '为国内问财和海外 Aime 设计版本评测与线上抽检流程。产品和算法同事可以从版本差异下钻到单条问句，查看回答、工具轨迹与人工复核记录。',
-    figure: '问财 / Aime',
-    unit: '两条产品线',
+    body: '负责国内问财、海外 Aime 的评测工作台设计，把发版测评、模型对比、人工复核和线上抽检接入同一套报告流程。',
+    result:
+      '产品和算法团队可从版本差异定位到单条问句，回放回答与工具轨迹。多轮抽检可逐项查看意图识别、上下文召回等五个维度的判定理由。',
   },
   {
-    label: '技能生态',
+    label: '技能产品化',
     title: '问财 SkillHub',
-    body: '制定金融 Skill 的生产规范和业务接入流程，把选股、行情、公告、研报等能力发布到官方技能库。参与会员权益、调用配额和付费流程验收。',
-    figure: '20+',
-    unit: '个金融 Skill',
+    body: '制定业务 Skill 的生产与接入规范，明确适用问句、输入要求及调用示例。参与会员权益、用户与技能两级配额的付费流程验收。',
+    result:
+      '推动 20 余个金融 Skill 在官方技能库上线，覆盖选股、行情、公告和研报。后续业务可沿用同一套模板接入和测试。',
     url: 'https://www.iwencai.com/skillhub',
-  },
-  {
-    label: '问句解析',
-    title: '金融 NL2SQL',
-    body: '负责中文金融长问句拆解。针对多标的、多条件和时间省略设计 7 类逻辑算子规则，生产训练语料，并用泛化测试集检查新句式的拆解效果。',
-    figure: '50 万+',
-    unit: '条训练语料',
   },
 ]
 function PdfLink({ section }: { section: string }) {
@@ -63,42 +56,43 @@ function PdfLink({ section }: { section: string }) {
   )
 }
 
-function WorkLink({ id }: { id: string }) {
-  const work = works.find((item) => item.id === id)!
+function WorkShelf() {
   return (
-    <a
-      className="featured"
-      href={work.url}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={'打开个人作品 ' + work.title}
-      onClick={() =>
-        trackClick({
-          type: 'cta_click',
-          section: 'works',
-          label: 'try_it',
-          work_id: work.id,
-          href: work.url,
-        })
-      }
-    >
+    <aside className="featured shelf" aria-label="个人作品选">
       <div className="feature-head">
-        <span>个人作品选</span>
-        <ArrowUpRight size={22} />
+        <h2>个人作品选</h2>
+        <a href="#works">
+          查看项目介绍 <ArrowDown size={14} />
+        </a>
       </div>
-      <div className="feature-screen">
-        <img
-          src={base + work.coverImage + '-768.webp'}
-          alt="FinDataPilot 工作台中的金融问句、执行步骤与分析结果"
-          width="768"
-          height="432"
-        />
+      <div className="shelf-grid">
+        {works.map((work) => (
+          <a
+            key={work.id}
+            href={work.url}
+            target={work.url.startsWith('#') ? undefined : '_blank'}
+            rel="noreferrer"
+            onClick={() =>
+              trackClick({
+                type: 'cta_click',
+                section: 'hero',
+                label: 'work',
+                work_id: work.id,
+                href: work.url,
+              })
+            }
+          >
+            <small>{work.category}</small>
+            <strong>{work.title}</strong>
+            {work.url.startsWith('#') ? (
+              <ArrowDown size={14} />
+            ) : (
+              <ArrowUpRight size={14} />
+            )}
+          </a>
+        ))}
       </div>
-      <div className="feature-foot">
-        <strong>FinDataPilot</strong>
-        <span>金融数据智能体</span>
-      </div>
-    </a>
+    </aside>
   )
 }
 
@@ -151,73 +145,17 @@ function App() {
               王帅<span lang="en">Shuai Wang</span>
             </h1>
             <p>
-              我从后端和车机开发走向 AI
-              产品，在航天恒星做企业问数、知识库问答与智慧航运。现在在同花顺，负责金融问句解析、模型评测和问财技能库。
+              我在同花顺负责金融 AI
+              的评测标准、评测平台和技能库，帮助团队比较模型版本，把可用的金融能力交付给用户。此前负责企业智能问数产品，从业务指标定义跟到客户交付。
             </p>
             <div className="actions">
-              <a className="primary" href="#about">
-                查看履历 <ArrowDown size={16} />
+              <a className="primary" href="#projects">
+                查看项目经历 <ArrowDown size={16} />
               </a>
               <PdfLink section="hero" />
             </div>
           </div>
-          <WorkLink id="findatapilot" />
-        </section>
-        <section id="about" className="wrap section biography">
-          <aside>
-            <p className="kicker" lang="en">
-              Background
-            </p>
-            <h2>个人履历</h2>
-            <img
-              className="portrait"
-              src={base + 'avatar/avatar-256.webp'}
-              alt="王帅证件照"
-              width="92"
-              height="126"
-              loading="lazy"
-            />
-            <div className="place">
-              <MapPin size={15} />
-              杭州
-            </div>
-          </aside>
-          <div>
-            <h3 className="minor">工作经历</h3>
-            {profile.experiences.map((job) => (
-              <article className="job" key={job.company}>
-                <small>
-                  {job.period} · {job.location}
-                </small>
-                <h4>{job.company}</h4>
-                <b>{job.role}</b>
-                <ul className="job-duties">
-                  {job.bullets.map((duty) => (
-                    <li key={duty}>{duty}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-            <h3 className="minor">教育背景</h3>
-            {profile.education.map((school) => (
-              <div className="school" key={school.school}>
-                <b>{school.school}</b>
-                <span>
-                  {school.major} · {school.degree}
-                </span>
-                <small>{school.period}</small>
-              </div>
-            ))}
-            <div id="advantages">
-              <h3 className="minor">个人优势</h3>
-              <p>
-                从需求、原型和 PRD 跟到研发交付，做过
-                ChatBI、知识库问答和智慧航运产品。熟悉
-                RAG、模型微调、知识图谱和多智能体设计，能用 n8n、Dify、MCP
-                搭建工作流，验证模型在实际业务中的表现。
-              </p>
-            </div>
-          </div>
+          <WorkShelf />
         </section>
         <section id="projects" className="wrap section">
           <div className="heading">
@@ -234,12 +172,12 @@ function App() {
               <article className="case" key={item.title}>
                 <span className="discipline">{item.label}</span>
                 <h3>{item.title}</h3>
-                <p>{item.body}</p>
+                <p className="responsibility">{item.body}</p>
                 <div className="case-bottom">
-                  <div>
-                    <strong>{item.figure}</strong>
-                    <small>{item.unit}</small>
-                  </div>
+                  <p className="outcome">
+                    <b>交付结果</b>
+                    {item.result}
+                  </p>
                   {item.url && (
                     <a
                       href={item.url}
@@ -306,7 +244,11 @@ function App() {
                 </p>
                 <h2>个人作品</h2>
               </div>
-              <span className="context">5 个已部署项目</span>
+              <span className="context">
+                {works.length} 个项目 ·{' '}
+                {works.filter((work) => !work.url.startsWith('#')).length}{' '}
+                个在线体验
+              </span>
             </div>
             <div className="work-list">
               {works.map((work) => (
@@ -314,7 +256,7 @@ function App() {
                   className="work"
                   href={work.url}
                   key={work.id}
-                  target="_blank"
+                  target={work.url.startsWith('#') ? undefined : '_blank'}
                   rel="noreferrer"
                   onClick={() =>
                     trackClick({
@@ -327,7 +269,10 @@ function App() {
                   }
                 >
                   <div>
-                    <small>{work.tech.slice(0, 2).join(' / ')}</small>
+                    <small>
+                      {work.category} ·{' '}
+                      {work.url.startsWith('#') ? '桌面原型' : '在线体验'}
+                    </small>
                     <h3>{work.title}</h3>
                   </div>
                   <p>{work.description}</p>
@@ -336,6 +281,73 @@ function App() {
                   </span>
                 </a>
               ))}
+            </div>
+            {works
+              .filter((work) => work.url.startsWith('#'))
+              .map((work) => (
+                <article className="desktop-note" id={work.id} key={work.id}>
+                  <small>{work.status}</small>
+                  <h3>{work.title} 项目说明</h3>
+                  {work.highlights.map((item) => (
+                    <p key={item}>{item}</p>
+                  ))}
+                </article>
+              ))}
+          </div>
+        </section>
+        <section id="about" className="wrap section biography">
+          <aside>
+            <p className="kicker" lang="en">
+              Background
+            </p>
+            <h2>个人履历</h2>
+            <img
+              className="portrait"
+              src={base + 'avatar/avatar-256.webp'}
+              alt="王帅证件照"
+              width="92"
+              height="126"
+              loading="lazy"
+            />
+            <div className="place">
+              <MapPin size={15} />
+              杭州
+            </div>
+          </aside>
+          <div>
+            <h3 className="minor">工作经历</h3>
+            {profile.experiences.map((job) => (
+              <article className="job" key={job.company}>
+                <small>
+                  {job.period} · {job.location}
+                </small>
+                <h4>{job.company}</h4>
+                <b>{job.role}</b>
+                <ul className="job-duties">
+                  {job.bullets.map((duty) => (
+                    <li key={duty}>{duty}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+            <h3 className="minor">教育背景</h3>
+            {profile.education.map((school) => (
+              <div className="school" key={school.school}>
+                <b>{school.school}</b>
+                <span>
+                  {school.major} · {school.degree}
+                </span>
+                <small>{school.period}</small>
+              </div>
+            ))}
+            <div id="advantages">
+              <h3 className="minor">个人优势</h3>
+              <p>
+                从需求、原型和 PRD 跟到研发交付，做过
+                ChatBI、知识库问答和智慧航运产品。熟悉
+                RAG、模型微调、知识图谱和多智能体设计，能用 n8n、Dify、MCP
+                搭建工作流，验证模型在实际业务中的表现。
+              </p>
             </div>
           </div>
         </section>

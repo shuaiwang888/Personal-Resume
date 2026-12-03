@@ -82,6 +82,7 @@ export interface ContactChannel {
  * - Work 是"独立/副业作品"（无雇主、可点击试用、状态驱动）
  */
 export interface Work {
+  category: string
   id: string
   title: string
   /** 中英双语状态，如 "已上线 / Live"、"开发中 / In Progress" */
