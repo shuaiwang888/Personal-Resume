@@ -143,3 +143,25 @@ footer a:hover { color: #efc69c; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.biography { border-top: 1px solid var(--rule); }
+.job-duties { padding-left: 1.15em; margin: 7px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.job-duties li + li { margin-top: 4px; }
+.project-group { font-size: 20px; margin: 0 0 18px; }
+.project-history { margin-bottom: 40px; }
+.project-history article { display: grid; grid-template-columns: minmax(210px, .6fr) 1fr; gap: 7%; padding: 20px 0; border-top: 1px solid var(--rule); }
+.project-history h4 { font-size: 19px; margin: 5px 0; }
+.project-history small, .project-history b { color: var(--muted); font-size: 13px; }
+.project-history b { font-weight: 500; }
+.project-history p { font-size: 15px; line-height: 1.8; color: var(--muted); }
+.project-history p + p { margin-top: 5px; color: var(--ink); }
+@media(max-width: 700px) {
+  .project-history article { grid-template-columns: 1fr; gap: 10px; }
+}
+.cases + .project-group { margin-top: 46px; }
+.project-history { margin-bottom: 12px; }
+.other-projects details { border-top: 1px solid var(--rule); }
+.other-projects summary { padding: 15px 0; cursor: pointer; font-weight: 600; }
+.other-projects summary span { margin-left: 12px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.other-projects p { margin: 0 0 15px 17px; color: var(--muted); line-height: 1.7; font-size: 15px; }
+footer .archive-download { margin-top: 0; font-size: 12px; color: #c7d1c7; }

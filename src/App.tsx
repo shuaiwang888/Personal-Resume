@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { profile, contactChannels } from '@/data/profile'
+import { earlierProjects } from '@/data/earlierProjects'
 import { works } from '@/data/works'
 import { useTrackEvent } from '@/hooks/useTrackEvent'
 import { useSectionImpression } from '@/hooks/useSectionImpression'
@@ -46,12 +47,6 @@ const cases = [
     unit: '条训练语料',
   },
 ]
-const careerNotes = [
-  '负责金融问句解析、模型评测与问财技能库建设。',
-  '负责生成式商业智能和知识库问答产品。为 ChatBI 设计指标语义层，把业务问题转成可执行的查询，推动平台向 SaaS 模式转型。',
-  '参与快手商城、食堂及物联网中台的后端开发，负责模块实现、联调和上线。',
-]
-
 function PdfLink({ section }: { section: string }) {
   return (
     <a
@@ -138,9 +133,9 @@ function App() {
             <span>王帅</span>
           </a>
           <nav aria-label="主导航">
-            <a href="#projects">工作项目</a>
+            <a href="#about">工作履历</a>
+            <a href="#projects">项目经历</a>
             <a href="#works">个人作品</a>
-            <a href="#about">履历</a>
             <a href="#contact">联系</a>
           </nav>
         </div>
@@ -150,23 +145,79 @@ function App() {
           <div className="intro">
             <div className="role">
               <i />
-              AI 产品经理<span> / </span>金融大模型
+              AI 产品经理<span> / </span>企业智能与金融大模型
             </div>
             <h1>
               王帅<span lang="en">Shuai Wang</span>
             </h1>
             <p>
-              我在同花顺做金融 AI
-              产品，研究怎样让模型读懂复杂问句，也为团队设计评测工具，判断一次更新究竟好在哪里。
+              我从后端和车机开发走向 AI
+              产品，在航天恒星做企业问数、知识库问答与智慧航运。现在在同花顺，负责金融问句解析、模型评测和问财技能库。
             </p>
             <div className="actions">
-              <a className="primary" href="#projects">
-                看工作项目 <ArrowDown size={16} />
+              <a className="primary" href="#about">
+                查看履历 <ArrowDown size={16} />
               </a>
               <PdfLink section="hero" />
             </div>
           </div>
           <WorkLink id="findatapilot" />
+        </section>
+        <section id="about" className="wrap section biography">
+          <aside>
+            <p className="kicker" lang="en">
+              Background
+            </p>
+            <h2>个人履历</h2>
+            <img
+              className="portrait"
+              src={base + 'avatar/avatar-256.webp'}
+              alt="王帅证件照"
+              width="92"
+              height="126"
+              loading="lazy"
+            />
+            <div className="place">
+              <MapPin size={15} />
+              杭州
+            </div>
+          </aside>
+          <div>
+            <h3 className="minor">工作经历</h3>
+            {profile.experiences.map((job) => (
+              <article className="job" key={job.company}>
+                <small>
+                  {job.period} · {job.location}
+                </small>
+                <h4>{job.company}</h4>
+                <b>{job.role}</b>
+                <ul className="job-duties">
+                  {job.bullets.map((duty) => (
+                    <li key={duty}>{duty}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+            <h3 className="minor">教育背景</h3>
+            {profile.education.map((school) => (
+              <div className="school" key={school.school}>
+                <b>{school.school}</b>
+                <span>
+                  {school.major} · {school.degree}
+                </span>
+                <small>{school.period}</small>
+              </div>
+            ))}
+            <div id="advantages">
+              <h3 className="minor">个人优势</h3>
+              <p>
+                从需求、原型和 PRD 跟到研发交付，做过
+                ChatBI、知识库问答和智慧航运产品。熟悉
+                RAG、模型微调、知识图谱和多智能体设计，能用 n8n、Dify、MCP
+                搭建工作流，验证模型在实际业务中的表现。
+              </p>
+            </div>
+          </div>
         </section>
         <section id="projects" className="wrap section">
           <div className="heading">
@@ -174,10 +225,10 @@ function App() {
               <p className="kicker" lang="en">
                 Selected work
               </p>
-              <h2>工作项目</h2>
+              <h2>项目经历</h2>
             </div>
-            <span className="context">同花顺 · 2025.09 至今</span>
           </div>
+          <h3 className="project-group">同花顺 · 金融 AI 项目</h3>
           <div className="cases">
             {cases.map((item) => (
               <article className="case" key={item.title}>
@@ -210,6 +261,40 @@ function App() {
                 </div>
               </article>
             ))}
+          </div>
+          <h3 className="project-group">企业产品与研发项目</h3>
+          <div className="project-history">
+            {earlierProjects
+              .filter((project) => !project.compact)
+              .map((project) => (
+                <article key={project.title}>
+                  <div>
+                    <small>{project.period}</small>
+                    <h4>{project.title}</h4>
+                    <b>{project.role}</b>
+                  </div>
+                  <div>
+                    <p>{project.description}</p>
+                    <p>{project.result}</p>
+                  </div>
+                </article>
+              ))}
+          </div>
+          <div className="other-projects">
+            {earlierProjects
+              .filter((project) => project.compact)
+              .map((project) => (
+                <details key={project.title}>
+                  <summary>
+                    {project.title}
+                    <span>{project.role}</span>
+                  </summary>
+                  <p>
+                    <small>{project.period}</small> · {project.description}{' '}
+                    {project.result}
+                  </p>
+                </details>
+              ))}
           </div>
         </section>
         <section id="works" className="studio">
@@ -254,56 +339,6 @@ function App() {
             </div>
           </div>
         </section>
-        <section id="about" className="wrap section biography">
-          <aside>
-            <p className="kicker" lang="en">
-              Background
-            </p>
-            <h2>个人履历</h2>
-            <img
-              className="portrait"
-              src={base + 'avatar/avatar-256.webp'}
-              alt="王帅证件照"
-              width="92"
-              height="126"
-              loading="lazy"
-            />
-            <div className="place">
-              <MapPin size={15} />
-              杭州
-            </div>
-          </aside>
-          <div>
-            <h3 className="minor">工作经历</h3>
-            {profile.experiences.map((job, i) => (
-              <article className="job" key={job.company}>
-                <small>
-                  {job.period} · {job.location}
-                </small>
-                <h4>{job.company}</h4>
-                <b>{job.role}</b>
-                <p>{careerNotes[i]}</p>
-              </article>
-            ))}
-            <h3 className="minor">教育背景</h3>
-            {profile.education.map((school) => (
-              <div className="school" key={school.school}>
-                <b>{school.school}</b>
-                <span>
-                  {school.major} · {school.degree}
-                </span>
-                <small>{school.period}</small>
-              </div>
-            ))}
-            <div id="advantages">
-              <h3 className="minor">专业方向</h3>
-              <p>
-                金融问句解析、Agent
-                产品设计、评测集建设与人工复核、检索增强生成（RAG）。
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
       <footer id="contact">
         <div className="wrap foot">
@@ -313,6 +348,13 @@ function App() {
             </p>
             <h2>联系我</h2>
             <PdfLink section="contact" />
+            <a
+              className="pdf-link archive-download"
+              href={base + 'documents/resume-20250709.pdf'}
+              download="王帅-AI产品经理-20250709.pdf"
+            >
+              2025 年 7 月原版 PDF
+            </a>
           </div>
           <div className="channels">
             {contactChannels
