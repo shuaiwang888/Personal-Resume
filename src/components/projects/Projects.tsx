@@ -4,23 +4,29 @@ import {
   ArrowUpRight,
   Blocks,
   ChartNoAxesCombined,
+  ChartSpline,
   ChevronDown,
   Database,
   Layers,
+  Ship,
   X,
 } from 'lucide-react'
 import { projects, projectContext, type Project } from '@/data/projects'
-import { earlierProjects } from '@/data/earlierProjects'
+import { earlierProjects, enterpriseProjects } from '@/data/earlierProjects'
 import { trackClick } from '@/lib/api'
 import { QueryArchitecture } from './QueryArchitecture'
 import { BenchmarkPreview, EvalsPreview, QueryPreview, SkillPreview } from './ProjectPreview'
 import './projects.css'
 
 const icons = { finquery: Database, benchmark: Layers, evals: ChartNoAxesCombined, skillhub: Blocks }
+const enterpriseIcons = { chatbi: ChartSpline, vessel: Ship }
 const linkedProject = () => projects.find((p) => '#' + p.id === location.hash)
 type View = 'architecture' | 'details'
+type EnterpriseProject = (typeof enterpriseProjects)[number]
+type ProjectCase = Project | EnterpriseProject
+type DialogState = { project: ProjectCase; view: View }
 
-function ProjectDialog({ project, view, close }: { project: Project; view: View; close: () => void }) {
+function ProjectDialog({ project, view, close }: DialogState & { close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     ref.current?.showModal()
@@ -61,10 +67,68 @@ function ProjectDialog({ project, view, close }: { project: Project; view: View;
   )
 }
 
-function History() {
+function ProjectFacts({ project }: { project: ProjectCase | (typeof earlierProjects)[number] }) {
+  return (
+    <div className="project-facts">
+      <p>
+        <b>负责内容</b>
+        {project.responsibility}
+      </p>
+      <p>
+        <b>具体做法</b>
+        {project.approach}
+      </p>
+      {'metrics' in project ? (
+        <div className="project-results">
+          <b>项目指标</b>
+          <dl className="project-metrics">
+            {project.metrics.map(([value, unit, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {value}
+                  <small>{unit}</small>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <small className="scope">{project.scope}</small>
+        </div>
+      ) : (
+        <p>
+          <b>项目指标</b>
+          {project.result}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function History({ open }: { open: (project: EnterpriseProject) => void }) {
   return (
     <div className="previous">
       <h3>企业产品与研发项目</h3>
+      <div className="enterprise-grid">
+        {enterpriseProjects.map((item) => {
+          const Icon = enterpriseIcons[item.id]
+          return (
+            <article key={item.id} id={item.id}>
+              <div className="project-type">
+                <Icon size={18} />
+                {item.role}
+                <i />
+                {item.period}
+              </div>
+              <h4>{item.name}</h4>
+              <ProjectFacts project={item} />
+              <button className="text-link" onClick={() => open(item)} aria-haspopup="dialog">
+                {item.action}
+                <ArrowRight size={17} />
+              </button>
+            </article>
+          )
+        })}
+      </div>
       {earlierProjects.map((item) => (
         <details key={item.title}>
           <summary>
@@ -73,10 +137,7 @@ function History() {
             <small>{item.role}</small>
             <ChevronDown size={19} />
           </summary>
-          <div>
-            <p>{item.description}</p>
-            <p>{item.result}</p>
-          </div>
+          <ProjectFacts project={item} />
         </details>
       ))}
     </div>
@@ -85,11 +146,11 @@ function History() {
 
 export function Projects() {
   const [selected, setSelected] = useState<Project>(() => linkedProject() ?? projects[0])
-  const [view, setView] = useState<View | null>(null)
+  const [dialog, setDialog] = useState<DialogState | null>(null)
   const { id } = selected
   useEffect(() => {
     function sync() {
-      setView(null)
+      setDialog(null)
       const link = linkedProject()
       if (link) setSelected(link)
       else if (location.hash === '#projects') setSelected(projects[0])
@@ -110,9 +171,9 @@ export function Projects() {
       label: 'select_project',
     })
   }
-  function open(next: View) {
-    setView(next)
-    trackClick({ type: 'cta_click', section: 'projects', project_id: id, label: 'view_' + next })
+  function open(view: View, project: ProjectCase = selected) {
+    setDialog({ project, view })
+    trackClick({ type: 'cta_click', section: 'projects', project_id: project.id, label: 'view_' + view })
   }
 
   return (
@@ -169,19 +230,7 @@ export function Projects() {
               {projectContext.company} <i /> {projectContext.year} <i /> {selected.category}
             </div>
             <h3>{selected.name}</h3>
-            <p>{selected.summary}</p>
-            <dl className="project-metrics">
-              {selected.metrics.map(([value, unit, label]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>
-                    {value}
-                    <small>{unit}</small>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <small className="scope">{selected.scope}</small>
+            <ProjectFacts project={selected} />
             <div className="project-actions">
               <button className="text-link" onClick={() => open('details')} aria-haspopup="dialog">
                 {selected.action}
@@ -213,8 +262,8 @@ export function Projects() {
           {id === 'evals' && <EvalsPreview />}
           {id === 'skillhub' && <SkillPreview />}
         </div>
-        <History />
-        {view && <ProjectDialog project={selected} view={view} close={() => setView(null)} />}
+        <History open={(project) => open('details', project)} />
+        {dialog && <ProjectDialog {...dialog} close={() => setDialog(null)} />}
       </div>
     </section>
   )

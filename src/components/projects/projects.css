@@ -22,8 +22,13 @@
 .project-type { font-size: 13px; color: var(--blue); gap: 8px; font-weight: 550; letter-spacing: .02em; }
 .project-type i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .project-brief h3 { margin: 12px 0; font-size: clamp(23px, 1.95vw, 31px); letter-spacing: -.03em; }
-.project-brief p, .previous p, .detail-row p { font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
-.project-metrics { display: flex; justify-content: space-between; margin: 23px 0 14px; padding-right: 3%; gap: 7px; }
+.project-facts p, .detail-row p { font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
+.project-facts p + p { margin-top: 10px; }
+.project-facts b { font-size: 14px; color: var(--ink); margin-right: 10px; font-weight: 650; }
+.project-results { padding-top: 17px; }
+.project-results > b { display: flex; align-items: center; gap: 12px; margin-right: 0; }
+.project-results > b::after { content: ''; background: var(--line); height: 1px; flex: 1; }
+.project-metrics { display: flex; justify-content: space-between; margin: 12px 0; padding-right: 3%; gap: 7px; }
 .project-metrics:has(> div:nth-child(4)) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -34,7 +39,7 @@
 .project-metrics dt { font-size: 13px; color: var(--muted); }
 .project-metrics dd { font-size: clamp(25px, 2.22vw, 34px); font-weight: 640; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.04em; }
 .project-metrics dd small { font-size: .5em; margin-left: 3px; letter-spacing: 0; }
-.scope { font-size: 12px; line-height: 1.6; color: var(--subtle); display: block; }
+.scope { font-size: 13px; line-height: 1.65; color: var(--muted); display: block; }
 .project-actions { margin-top: 16px; gap: 22px; flex-wrap: wrap; }
 .figure {
   border-radius: 14px; min-width: 0; display: flex; flex-direction: column; justify-content: center;
@@ -89,21 +94,33 @@
 .rates tr + tr, .rates tbody { border-top: 1px solid var(--line); }
 .rates thead { font-size: 12px; color: var(--muted); }
 .rates td:last-child { color: var(--blue); font-weight: 650; }
+.comparisons { margin: 20px 0 0; }
+.comparisons caption { font-size: 16px; text-align: left; font-weight: 650; padding: 17px 0 4px; border-top: 1px solid var(--line); }
+.comparisons small { font-size: 12px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
 .skill-example p:not(.question) { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); margin-top: 18px; }
 .skill-example b { color: var(--ink); }
 .skill-example p:not(.question) svg { color: var(--blue); grid-row: 1 / span 2; align-self: start; margin-top: 4px; }
 .previous { margin-top: 42px; }
-.previous h3 { font-size: 20px; margin-bottom: 18px; }
+.previous > h3 { font-size: 21px; margin-bottom: 18px; }
+.enterprise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 28px; }
+.enterprise-grid article {
+  display: flex; flex-direction: column; padding: clamp(22px, 2.3vw, 32px);
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+}
+.enterprise-grid h4 { margin: 12px 0; font-size: clamp(20px, 1.65vw, 25px); letter-spacing: -.03em; }
+.enterprise-grid .project-facts { flex: 1; display: flex; flex-direction: column; }
+.enterprise-grid .project-results { margin-top: auto; }
+.enterprise-grid .project-metrics { justify-content: flex-start; gap: 16%; }
+.enterprise-grid .text-link { align-self: flex-start; margin-top: 12px; }
 .previous details { border-top: 1px solid var(--line); }
 .previous details:last-child { border-bottom: 1px solid var(--line); }
 .previous summary { display: grid; grid-template-columns: 18% 1fr auto 24px; gap: 14px; align-items: center; padding-block: 19px; list-style: none; }
 .previous summary::-webkit-details-marker { display: none; }
-.previous summary span, .previous small { font-size: 14px; color: var(--muted); }
+.previous summary span, .previous summary small { font-size: 14px; color: var(--muted); }
 .previous summary:hover strong, .previous details[open] strong { color: var(--blue); }
 .previous summary svg { transition: transform .2s; justify-self: end; color: var(--muted); }
 .previous details[open] svg { transform: rotate(180deg); }
 .previous details > div { padding: 0 5% 20px calc(18% + 14px); }
-.previous p + p { color: var(--ink); margin-top: 5px; }
 .project-dialog {
   padding: 0; background: var(--surface); color: var(--ink); border: 0; border-radius: 19px;
   width: min(760px, 94vw); max-width: none; max-height: 92dvh; overscroll-behavior: contain;
@@ -124,7 +141,7 @@
   .project-metrics dt { font-size: 12px; }
 }
 @media (max-width: 930px) {
-  .project-panel { grid-template-columns: 1fr; }
+  .project-panel, .enterprise-grid { grid-template-columns: 1fr; }
   .project-brief { padding: 6px; }
   .project-metrics { max-width: 500px; }
   .project-tabs { justify-content: space-between; width: 100%; }
@@ -138,9 +155,9 @@
   .project-tabs button[aria-selected="true"] { background: var(--surface); box-shadow: 0 2px 8px #04276412; }
   .project-panel { gap: 20px; padding: 18px; border-radius: 15px; }
   .project-brief { padding: 3px 0 0; }
-  .project-brief p, .detail-row p, .previous p { font-size: 14px; }
+  .project-facts p, .detail-row p { font-size: 14px; }
   .project-brief h3 { font-size: 22px; margin: 8px 0; }
-  .project-metrics { margin: 17px 0 12px; padding-right: 0; }
+  .project-metrics { margin: 10px 0 12px; padding-right: 0; }
   .project-metrics dt { font-size: 11px; }
   .project-metrics dd { font-size: clamp(20px,5.5vw,26px); }
   .project-actions { margin-top: 10px; }
@@ -154,9 +171,15 @@
   .connector { width: calc(100% - 52px); top: 14px; left: calc(50% + 26px); }
   .query-steps b { font-size: 12px; }
   .bar-chart button { font-size: 12px; }
+  .comparisons { font-size: 13px; margin-top: 12px; }
+  .comparisons small { display: block; margin: 2px 0 0; }
   .previous { margin-top: 30px; }
+  .enterprise-grid { gap: 16px; margin-bottom: 20px; }
+  .enterprise-grid article { padding: 18px; border-radius: 15px; }
+  .enterprise-grid .project-type { font-size: 12px; gap: 6px; }
+  .enterprise-grid h4 { font-size: 19px; }
   .previous summary { grid-template-columns: 1fr auto; gap: 5px; padding: 15px 0; }
-  .previous summary span, .previous small { font-size: 12px; }
+  .previous summary span, .previous summary small { font-size: 12px; }
   .previous summary strong { font-size: 15px; grid-column: 1; }
   .previous summary svg { grid-column: 2; grid-row: 1 / span 3; }
   .previous details > div { padding: 0 0 17px; }

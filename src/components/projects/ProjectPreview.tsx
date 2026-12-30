@@ -8,7 +8,13 @@ import {
   MessagesSquare,
   Quote,
 } from 'lucide-react'
-import { benchmarkSets, evaluationReports, querySteps, skillExamples } from '@/data/projects'
+import {
+  benchmarkSets,
+  evaluationReports,
+  queryComparisons,
+  querySteps,
+  skillExamples,
+} from '@/data/projects'
 import { exampleQuestion, queryNodes } from '@/data/architecture'
 
 type OptionsProps = {
@@ -69,6 +75,28 @@ export function QueryPreview({ expand }: { expand: () => void }) {
       <p className="explain" aria-live="polite">
         {queryNodes[querySteps[step][2]].example}
       </p>
+      <table className="rates comparisons">
+        <caption>端到端准确率对比</caption>
+        <thead>
+          <tr>
+            <th>专项与范围</th>
+            <th>起始</th>
+            <th>最新</th>
+          </tr>
+        </thead>
+        <tbody>
+          {queryComparisons.map(([name, sample, first, last]) => (
+            <tr key={name}>
+              <th scope="row">
+                {name}
+                <small>{sample}</small>
+              </th>
+              <td>{first}</td>
+              <td>{last}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

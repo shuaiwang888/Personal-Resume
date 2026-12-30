@@ -11,8 +11,14 @@ test('每件作品都能通过唯一锚点和类别找到，保留 PDF 中的桌
   assert.deepEqual(new Set(works.map((work) => work.group)), new Set(workFilters.slice(1)))
   for (const work of works) {
     assert.match(work.id, /^[a-z0-9-]+$/)
-    assert.ok(work.highlights.length, work.id)
     if (work.url) assert.equal(new URL(work.url).protocol, 'https:')
+  }
+})
+
+test('作品详情按顺序说明个人职责、实施方法和交付成果', () => {
+  for (const work of works) {
+    assert.deepEqual(Object.keys(work.details), ['负责内容', '具体做法', '交付成果'], work.id)
+    for (const text of Object.values(work.details)) assert.ok(text.trim(), work.id)
   }
 })
 

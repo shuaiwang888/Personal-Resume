@@ -68,9 +68,14 @@ function WorkDetails({ work }: { work: Work }) {
           <strong>{work.category}</strong>
           <WorkLink work={work} />
         </div>
-        {work.highlights.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <dl>
+          {Object.entries(work.details).map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
         <ul aria-label="使用技术">
           {work.tech.map((tech) => (
             <li key={tech}>{tech}</li>
