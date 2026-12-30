@@ -77,6 +77,45 @@ export const skillExamples = [
   },
 ]
 
+// 运营版只纳入部分视图字段。需求缺口另按抽检中出现的指标去重计算。
+const operationsFieldCount = 73360
+
+export const indicatorReports = [
+  {
+    label: '字段实测',
+    metric: '请求正常率',
+    numerator: 55384,
+    denominator: operationsFieldCount,
+    numeratorLabel: '正常请求',
+    denominatorLabel: '实测字段',
+    supplement: ['其中有值', 33837],
+    scope: '问财运营版 · 每个字段生成一条 ModelSQL 请求',
+    note: '正常请求包含有值和无值两类。对无值的结果核对标的和日期，对报错的请求按视图和错误码分组复测。',
+  },
+  {
+    label: '线上调用',
+    metric: '字段覆盖率',
+    numerator: 14073,
+    denominator: operationsFieldCount,
+    numeratorLabel: '命中字段',
+    denominatorLabel: '运营版字段',
+    supplement: ['未命中字段', operationsFieldCount - 14073],
+    scope: '11 月 9 日至 15 日 · 按当周可查日志统计，字段去重',
+    note: '将线上命中记录与视图配置对照，优先核对调用频繁、但配置仍标为未支持的字段。',
+  },
+  {
+    label: '需求缺口',
+    metric: '指标缺失率',
+    numerator: 655,
+    denominator: 6151,
+    numeratorLabel: '缺失指标',
+    denominatorLabel: '去重指标',
+    supplement: ['涉及问句', 2986],
+    scope: '12 月 23 日核查 · 13 批抽检，按指标去重',
+    note: '按受影响的问句数排列补充优先级，分别跟踪数据上线和解析模型上线进度，再用原问复测。',
+  },
+] as const
+
 export const projects = [
   {
     id: 'finquery',
@@ -115,10 +154,6 @@ export const projects = [
       [
         '性能排查',
         '在日均约 1,484 万次调用的问句转 SQL 服务中，按请求来源、缓存状态和错误码对照慢请求。对 124 条超时样本复查时，找出 28 条在同一小时、同一来源下曾成功执行的相同输入，供偶发超时复测。',
-      ],
-      [
-        '指标运营',
-        '完成指标运营平台的需求梳理、页面开发、接口联调和发布。把指标配置、视图实测、线上调用和用户原问关联起来，让排查人员能沿同一条记录追溯数据。',
       ],
     ],
   },
@@ -217,6 +252,42 @@ export const projects = [
       ],
     ],
   },
+  {
+    id: 'fin-index',
+    tab: '指标运营平台',
+    name: '问财指标运营平台',
+    category: 'Fin-Index-Dashborad',
+    responsibility:
+      '梳理平台需求，完成前端开发、接口联调与发布，帮助运营和研发团队判断哪些指标能查到数据、哪些有实际调用、哪些需要优先补齐。',
+    approach:
+      '把指标配置、字段实测、线上调用和抽检问句关联起来。发现相同文本的问句被误合并后，改为逐条保留抽检记录，恢复了 816 组问句与缺失指标的关联。',
+    metrics: [
+      ['61,809', '条', '指标配置'],
+      ['539', '张', '标准 SQL 视图'],
+      [operationsFieldCount.toLocaleString('en-US'), '个', '视图字段'],
+    ],
+    scope:
+      '以上为问财运营版的清单规模。12 月 23 日核查的 13 批抽检共 123,250 条问句，涉及 655 个去重后的缺失指标。',
+    action: '查看指标排查案例',
+    details: [
+      [
+        '配置了指标，能否取到数据',
+        '我把指标名称、领域和来源与标准 SQL 视图中的字段对应起来，逐字段生成 ModelSQL 请求，将结果分为正常有值、正常无值和请求报错。11 月专项测试中，我按规则改写报错请求并复测，让 209 条原先报错的记录取到了原指标的非空值。',
+      ],
+      [
+        '用实际调用核对配置',
+        '我将每周调用日志按字段去重，和视图中的支持状态逐项核对。对于线上已有调用、配置却显示未支持的字段，按命中频次排序，方便运营人员先核对影响面大的配置。',
+      ],
+      [
+        '找回被合并的 816 组关联',
+        '同一句话可能多次出现在不同批次，每次标注的缺失指标也可能不同。原先按文本合并会丢失部分标注。我改为逐条保留抽检记录，同一条问句涉及多个缺失指标时分别关联。核对后，关联数从 2,664 组恢复到 3,480 组。',
+      ],
+      [
+        '跟踪补齐进度并复测',
+        '我把数据上线、解析训练和解析上线分开记录。数据就绪后，团队仍能看到哪些问法有待模型支持。解析上线后，可回看同一条问句的历史回答，核对新结果是否取到了缺失指标。',
+      ],
+    ],
+  },
 ] as const
 
 export type Project = (typeof projects)[number]
@@ -224,11 +295,4 @@ export type Project = (typeof projects)[number]
 export const queryComparisons = [
   ['拆解模型专项', '1,537 题', `${decomposition[1]}%`, `${decomposition[2]}%`],
   ['深度模型端到端', '13 个版本', '68.54%', '87.94%'],
-] as const
-
-export const querySteps = [
-  ['问句理解', 'NL', 'split'],
-  ['生成查询', 'SQL', 'generate'],
-  ['执行取数', 'Data', 'execute'],
-  ['交付结果', 'Result', 'result'],
 ] as const

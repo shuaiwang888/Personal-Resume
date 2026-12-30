@@ -4,19 +4,75 @@ import {
   projects,
   benchmarkSets,
   evaluationReports,
-  querySteps,
+  indicatorReports,
   queryComparisons,
 } from '../src/data/projects.ts'
 import { earlierProjects, enterpriseProjects } from '../src/data/earlierProjects.ts'
-import { queryNodes } from '../src/data/architecture.ts'
+import { queryNodes, queryZones, queryCauses, queryWires, wireColors } from '../src/data/architecture.ts'
 import { works } from '../src/data/works.ts'
 import { navLinks } from '../src/data/nav.ts'
 
-test('项目、作品与导航锚点唯一，查询示例引用实际架构节点', () => {
+test('项目、作品与导航锚点唯一', () => {
   const links = [...projects, ...enterpriseProjects, ...works, ...navLinks].map(({ id }) => id)
   assert.equal(new Set(links).size, links.length)
-  for (const [, , id] of querySteps) assert.ok(queryNodes[id]?.example)
-  assert.equal(Object.keys(queryNodes).length, 22)
+})
+
+test('金融查询保留互动版分区、节点、六层归因和两条模型回流路径', () => {
+  assert.equal(queryZones.length, 6)
+  assert.equal(queryCauses.length, 6)
+  assert.equal(Object.keys(queryNodes).length, 29)
+  for (const {
+    label,
+    tone,
+    box: [x, y, w, h],
+    detail,
+    example,
+  } of Object.values(queryNodes)) {
+    assert.ok(label && detail && example)
+    assert.ok(
+      queryZones.some(
+        ([t, , [left, top, width, height]]) =>
+          t === tone && x >= left && y >= top && x + w <= left + width && y + h <= top + height,
+      ),
+      label,
+    )
+  }
+  assert.equal(queryWires.length, 35)
+  for (const [tone] of queryWires) assert.ok(wireColors[tone])
+  for (const {
+    box: [x, y, w, h],
+  } of [queryNodes.split, queryNodes.generate]) {
+    assert.ok(
+      queryWires.some(
+        ([tone, path, dashed, arrow]) =>
+          tone === 'feedback' && dashed && arrow && path.endsWith('V' + (y + h / 2) + ' H' + (x + w)),
+      ),
+    )
+  }
+})
+
+test('指标运营按字段与抽检指标分别计算，保留各自的分母', () => {
+  const item = projects.find((p) => p.id === 'fin-index')
+  assert.deepEqual(
+    item.metrics.map(([value]) => value),
+    ['61,809', '539', '73,360'],
+  )
+  assert.deepEqual(
+    indicatorReports.map((r) => [
+      r.label,
+      r.denominator,
+      ((r.numerator / r.denominator) * 100).toFixed(2),
+    ]),
+    [
+      ['字段实测', 73360, '75.50'],
+      ['线上调用', 73360, '19.18'],
+      ['需求缺口', 6151, '10.65'],
+    ],
+  )
+  assert.equal(
+    indicatorReports[1].numerator + indicatorReports[1].supplement[1],
+    indicatorReports[1].denominator,
+  )
 })
 
 test('同花顺、企业和早期项目均区分职责、做法和结果', () => {

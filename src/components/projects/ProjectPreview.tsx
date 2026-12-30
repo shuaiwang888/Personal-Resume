@@ -1,21 +1,14 @@
 import { useState } from 'react'
-import {
-  ArrowRight,
-  Braces,
-  ChartColumn,
-  Database,
-  Maximize2,
-  MessagesSquare,
-  Quote,
-} from 'lucide-react'
+import { Braces, Database, Quote } from 'lucide-react'
 import {
   benchmarkSets,
   evaluationReports,
+  indicatorReports,
   queryComparisons,
-  querySteps,
   skillExamples,
 } from '@/data/projects'
-import { exampleQuestion, queryNodes } from '@/data/architecture'
+import { ArchitecturePreview } from './QueryArchitecture'
+import './indicator.css'
 
 type OptionsProps = {
   label: string
@@ -36,45 +29,10 @@ function Options({ label, options, index, select }: OptionsProps) {
   )
 }
 
-const stepIcons = [MessagesSquare, Braces, Database, ChartColumn]
-
 export function QueryPreview({ expand }: { expand: () => void }) {
-  const [step, setStep] = useState(0)
   return (
     <div className="figure query-preview">
-      <div className="figure-head">
-        <h4>金融查询流程</h4>
-        <button className="text-link" onClick={expand} aria-haspopup="dialog">
-          <Maximize2 size={14} />
-          完整架构图
-        </button>
-      </div>
-      <p className="question">
-        <Quote size={17} fill="currentColor" />
-        {exampleQuestion}
-      </p>
-      <div className="query-steps">
-        {querySteps.map(([label, subtitle], i) => {
-          const Icon = stepIcons[i]
-          return (
-            <button key={label} aria-pressed={step === i} onClick={() => setStep(i)}>
-              <span className="step-block">
-                <Icon size={26} strokeWidth={1.75} />
-              </span>
-              <b>{label}</b>
-              <small>{subtitle}</small>
-              {i !== querySteps.length - 1 && (
-                <span className="connector">
-                  <ArrowRight size={14} />
-                </span>
-              )}
-            </button>
-          )
-        })}
-      </div>
-      <p className="explain" aria-live="polite">
-        {queryNodes[querySteps[step][2]].example}
-      </p>
+      <ArchitecturePreview expand={expand} />
       <table className="rates comparisons">
         <caption>端到端准确率对比</caption>
         <thead>
@@ -201,6 +159,56 @@ export function SkillPreview() {
           <b>返回字段</b>
           {example.outputs}
         </p>
+      </div>
+    </div>
+  )
+}
+
+export function IndicatorPreview() {
+  const [index, select] = useState(0)
+  const report = indicatorReports[index]
+  const rate = (report.numerator / report.denominator) * 100
+  const rows = [
+    [report.denominatorLabel, report.denominator],
+    [report.numeratorLabel, report.numerator],
+    report.supplement,
+  ] as const
+
+  return (
+    <div className="figure indicator-preview">
+      <div className="figure-head">
+        <h4>指标运营看板</h4>
+        <Options label="指标运营场景" index={index} options={indicatorReports} select={select} />
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <p className="chart-note">{report.scope}</p>
+        <div className="indicator-chart">
+          <div className="indicator-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="54" />
+              <circle
+                cx="60"
+                cy="60"
+                r="54"
+                pathLength="100"
+                strokeDasharray="100"
+                strokeDashoffset={100 - rate}
+                transform="rotate(-90 60 60)"
+              />
+            </svg>
+            <strong>{rate.toFixed(2)}%</strong>
+            <span>{report.metric}</span>
+          </div>
+          <dl>
+            {rows.map(([label, count]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{count.toLocaleString('en-US')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p className="explain">{report.note}</p>
       </div>
     </div>
   )

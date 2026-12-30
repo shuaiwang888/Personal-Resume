@@ -30,15 +30,16 @@ npm run dev
 | 数据入口 | 页面用途 |
 | --- | --- |
 | [profile.ts](src/data/profile.ts) | 首屏、工作与教育经历、个人优势、联系方式与 PDF 下载 |
-| [projects.ts](src/data/projects.ts) | 同花顺 4 个项目的职责、做法、指标、版本对比、测试集分布和技能示例 |
-| [architecture.ts](src/data/architecture.ts) | FinQuery 的示例问句、节点名称、处理逻辑与逐步说明 |
+| [projects.ts](src/data/projects.ts) | 同花顺 5 个项目的职责、做法、指标、评测、技能示例和指标运营统计 |
+| [architecture.ts](src/data/architecture.ts) | FinQuery 互动版的分区、节点、连线、六层归因和示例问句 |
 | [earlierProjects.ts](src/data/earlierProjects.ts) | 2 个企业项目的卡片与案例详情，3 个可展开的早期项目 |
 | [works.ts](src/data/works.ts) | 6 个个人作品、筛选类别、负责内容、做法、交付成果和外链 |
 | [nav.ts](src/data/nav.ts) | 导航顺序与锚点 |
 
-- **在岗项目**支持鼠标、触屏和键盘操作。使用左右方向键切换，Home 和 End 跳到首项和末项。可直接分享 `#finquery`、`#benchmark`、`#evals`、`#skillhub`。
+- **在岗项目**支持鼠标、触屏和键盘操作。使用左右方向键切换，Home 和 End 跳到首项和末项。可直接分享 `#finquery`、`#benchmark`、`#evals`、`#skillhub`、`#fin-index`。
 - **企业案例**可通过 `#chatbi` 和 `#vessel` 直达。卡片常驻展示职责、做法与指标，详情用具体业务问题说明从设计到交付的过程。
-- **金融查询**的简图和完整架构复用同一示例。完整架构的三列布局与箭头由 [QueryArchitecture.tsx](src/components/projects/QueryArchitecture.tsx) 管理。
+- **金融查询**的缩略图与完整架构共用 [QueryArchitecture.tsx](src/components/projects/QueryArchitecture.tsx)。沿用年度合并版总览的 1120 × 480 画布。点击缩略图可放大，手机上可左右滑动，点击任一节点可查看对应环节的示例。
+- **问财指标运营平台**的字段实测和周调用覆盖率使用运营版字段清单，缺失率按抽检中涉及的指标去重计算。网页只展示汇总信息，不包含内部网址或原始问句。
 - **统计口径**要保留个人贡献、团队年度建设与单次实际参测的区别。不同市场的线上抽检、基准答案和模型专项分别列示。更换年度数据时，同步更新口径、日期和 [数据测试](tests/projects.test.mjs)。
 - **个人作品**可按类别筛选。打开详情后用方向键切换作品，放大截图时方向键平移图片，Esc 关闭。保留现有 PDF 指向的 `#fin-workbuddy` 锚点。
 - **主题**和公共布局在 [index.css](src/index.css)，项目、架构和作品样式与各自组件同目录。浏览器仅在本地保存主题偏好。

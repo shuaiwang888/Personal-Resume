@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Database,
   Layers,
+  PanelsTopLeft,
   Ship,
   X,
 } from 'lucide-react'
@@ -15,10 +16,22 @@ import { projects, projectContext, type Project } from '@/data/projects'
 import { earlierProjects, enterpriseProjects } from '@/data/earlierProjects'
 import { trackClick } from '@/lib/api'
 import { QueryArchitecture } from './QueryArchitecture'
-import { BenchmarkPreview, EvalsPreview, QueryPreview, SkillPreview } from './ProjectPreview'
+import {
+  BenchmarkPreview,
+  EvalsPreview,
+  IndicatorPreview,
+  QueryPreview,
+  SkillPreview,
+} from './ProjectPreview'
 import './projects.css'
 
-const icons = { finquery: Database, benchmark: Layers, evals: ChartNoAxesCombined, skillhub: Blocks }
+const icons = {
+  finquery: Database,
+  benchmark: Layers,
+  evals: ChartNoAxesCombined,
+  skillhub: Blocks,
+  'fin-index': PanelsTopLeft,
+}
 const enterpriseIcons = { chatbi: ChartSpline, vessel: Ship }
 const linkedProject = () => projects.find((p) => '#' + p.id === location.hash)
 type View = 'architecture' | 'details'
@@ -44,7 +57,7 @@ function ProjectDialog({ project, view, close }: DialogState & { close: () => vo
     >
       <div>
         <div className="dialog-heading">
-          <h2 id="dialog-title">{architecture ? 'FinQuery · 金融查询架构' : project.name}</h2>
+          <h2 id="dialog-title">{architecture ? 'FinQuery · 金融查询业务逻辑架构' : project.name}</h2>
           <button aria-label="关闭项目详情" className="icon-btn" onClick={() => ref.current?.close()}>
             <X size={20} />
           </button>
@@ -261,6 +274,7 @@ export function Projects() {
           {id === 'benchmark' && <BenchmarkPreview />}
           {id === 'evals' && <EvalsPreview />}
           {id === 'skillhub' && <SkillPreview />}
+          {id === 'fin-index' && <IndicatorPreview />}
         </div>
         <History open={(project) => open('details', project)} />
         {dialog && <ProjectDialog {...dialog} close={() => setDialog(null)} />}

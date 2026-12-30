@@ -1,0 +1,52 @@
+.indicator-preview { container-type: inline-size; }
+.indicator-chart {
+  display: grid;
+  grid-template-columns: min(41%, 182px) minmax(0, 1fr);
+  gap: 9%;
+  align-items: center;
+  padding: clamp(22px, 7cqi, 34px) 3%;
+  font-variant-numeric: tabular-nums;
+}
+.indicator-ring {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  gap: 4px;
+  color: var(--muted);
+  font-size: clamp(11px, 3.1cqi, 14px);
+}
+.indicator-ring svg { position: absolute; inset: 0; width: 100%; }
+.indicator-ring circle {
+  stroke-width: 9;
+  stroke: color-mix(in srgb, var(--blue) 12%, var(--soft));
+  fill: none;
+}
+.indicator-ring circle + circle { stroke: var(--blue); transition: stroke-dashoffset .42s ease-out; }
+.indicator-ring strong { font-size: clamp(19px, 6.2cqi, 30px); color: var(--ink); letter-spacing: -.035em; }
+.indicator-chart dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 12px;
+  gap: 8px;
+}
+.indicator-chart dl > div + div { border-top: 1px solid var(--line); }
+.indicator-chart dt { font-size: 13px; color: var(--muted); }
+.indicator-chart dd { font-size: clamp(16px, 4cqi, 20px); font-weight: 650; }
+.indicator-chart dl > div:nth-child(2) dd { color: var(--blue); }
+.indicator-preview .explain { padding-top: 14px; border-top: 1px solid var(--line); text-wrap: pretty; }
+
+@container (max-width: 365px) {
+  .indicator-preview .switch { width: 100%; }
+  .indicator-preview .switch button { flex: 1; padding-inline: 2px; }
+  .indicator-chart { gap: 5%; padding-inline: 0; }
+  .indicator-chart dl > div { padding-block: 8px; }
+  .indicator-chart dt { font-size: 12px; }
+}
+@container (max-width: 270px) {
+  .indicator-chart { grid-template-columns: 1fr; gap: 10px; }
+  .indicator-ring { width: 128px; justify-self: center; }
+}
