@@ -44,7 +44,11 @@ npm run dev
 - **个人作品**可按类别筛选。打开详情后用方向键切换作品，放大截图时方向键平移图片，Esc 关闭。保留现有 PDF 指向的 `#fin-workbuddy` 锚点。
 - **主题**和公共布局在 [index.css](src/index.css)，项目、架构和作品样式与各自组件同目录。浏览器仅在本地保存主题偏好。
 - **资源**使用 `import.meta.env.BASE_URL` 定位。首屏插画为 `public/landscape.webp`。更换 `assets/avatar.jpg` 或 `public/screenshots/<作品 id>.webp` 后，运行 `npm run optimize:images` 生成头像和 `-card.webp` 缩略图，将变更一起提交。构建不会重写图片。
-- **简历下载**保留 `public/documents/resume.pdf` 和 `resume-20250709.pdf`。更新网页文案不会自动改写这两份文件。页面标题与社交分享摘要位于 [index.html](index.html)。
+- **简历下载**首屏和页尾共用 `public/documents/resume.pdf`，构建时根据文件内容生成下载地址的版本号。2025 年存档 `resume-20250709.pdf` 单独保留。
+
+### 更新两页 A4 简历
+
+在 macOS 上安装网页依赖并配置 `.env.local` 中的公开电话、邮箱后，运行 `uv run scripts/generate-resume.py`。脚本使用系统字体 STHeiti 和 Helvetica Neue，读取网页的公司、项目名、主要指标、作品和链接。精简版正文与版式在 [generate-resume.py](scripts/generate-resume.py) 中维护。更新前请核对正文涉及的样本数量和时间范围。脚本会检查缺字与行宽，生成后请复核两页的打印效果，再提交当前 PDF。常规网页构建不需要 Python。
 
 ## 访问统计
 
