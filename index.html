@@ -4,55 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f6ef" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="王帅" />
     <meta
       name="description"
-      content="王帅的工作履历与作品集，涵盖金融 Benchmark、Aime Evals、问财 SkillHub、企业智能问数，并展示 Fin-WorkBuddy 等六项个人作品。"
+      content="王帅，AI 产品经理。了解 FinQuery 金融查询工具、金融 Benchmark、Aime Evals、问财 SkillHub 及六项个人作品。"
     />
-    <meta name="author" content="王帅" />
-    <meta name="keywords" content="AI 产品经理, 金融大模型, RAG, AI Agent, 产品负责人, 王帅" />
-
-    <!--
-      安全 meta 标签（防 XSS / 防信息泄露 / 限制危险 API）
-      - Content-Security-Policy: 限制脚本/样式/字体/图片来源
-        * 'self' 只允许本站资源
-        * fonts.googleapis.com / fonts.gstatic.com: 字体 CDN
-        * 'unsafe-inline' (style): Vite 注入的 inline style 必需
-        * 'unsafe-eval' (script): ogl WebGL 库可能用到
-        * data: / blob: 内联资源（头像、canvas）
-      - Referrer-Policy: 严格 origin（防 referer 泄露完整 URL）
-      - X-Content-Type-Options: nosniff 防止 MIME 嗅探
-      - Permissions-Policy: 关闭摄像头/麦克风/地理定位/支付等
-    -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self';
-               script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;
-               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-               font-src 'self' https://fonts.gstatic.com data:;
-               img-src 'self' data: blob: https:;
-               connect-src 'self' https://appstoreqaq-personal-resume.hf.space;
-               base-uri 'self';
-               form-action 'self';
-               object-src 'none';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://appstoreqaq-personal-resume.hf.space; base-uri 'self'; form-action 'self'; object-src 'none'"
     />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta
-      http-equiv="Permissions-Policy"
-      content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
-    />
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="王帅 · AI 产品经理 · 金融大模型" />
-    <meta
-      property="og:description"
-      content="王帅的工作履历与作品集，涵盖金融 Benchmark、Aime Evals、问财 SkillHub、企业智能问数，并展示 Fin-WorkBuddy 等六项个人作品。"
-    />
+    <meta property="og:title" content="王帅 · AI 产品经理" />
+    <meta property="og:description" content="金融大模型与企业智能领域的项目经历、个人作品与履历。" />
     <meta property="og:locale" content="zh_CN" />
-
-    <title>王帅 · AI 产品经理 · 金融大模型</title>
+    <title>王帅 · AI 产品经理 | 金融大模型与企业智能</title>
+    <script>
+      try {
+        if (localStorage.getItem('resume-theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

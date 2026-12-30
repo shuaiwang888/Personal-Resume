@@ -1,33 +1,16 @@
-import type { Profile, ContactChannel } from './types'
-
-// 联系方式从环境变量读取（build-time 注入），避免明文 PII 出现在公开仓库源码中
-// 本地 dev：复制 .env.example 为 .env.local 填入真实值
-// CI：GitHub Actions secrets 注入
-// 占位符保证 dev 不会因为缺 env 而失败
-const PUBLIC_EMAIL =
-  import.meta.env.VITE_PUBLIC_EMAIL || '[邮箱待配置]'
-const PUBLIC_PHONE =
-  import.meta.env.VITE_PUBLIC_PHONE || '[电话待配置]'
-
-export const profile: Profile = {
+export const profile = {
   name: '王帅',
-  initial: 'W',
-  title: 'AI 产品经理 · 金融大模型方向',
-  tagline: '从后端架构到 AI 产品落地，把工程深度转化为金融智能的产品价值',
-  location: '杭州 / 远程',
-  status: '求职意向 · AI 产品经理',
-  email: PUBLIC_EMAIL,
-  phone: PUBLIC_PHONE,
-  intro: [
-    '具备从后端、算法到 AI 产品搭建的全链路经验，深刻理解 RAG、大模型微调、AI Agent、LLM 开发框架及知识图谱等核心技术原理与边界。当前在同花顺主导金融 NL2SQL 解析、长问句拆解、Agent 评测与 Skill 生产，能基于业务目标选择最优技术路径，主导从 0 到 1 的产品规划、架构设计与迭代优化。',
-    '拥有生成式商业智能（AIGC+BI）、军事情报问答与决策支持、金融 NL2SQL 智能体等大型 AI 产品的成功落地经验。擅长将前沿 AI 技术与复杂行业场景深度融合：把一句中文金融问句解析为可执行取数条件、评测、训练语料工程全链路打通。',
-    '主导问财 × OpenClaw 官方技能库建设（20+ 金融 Skill），熟悉大模型产品本地化部署；熟练运用 n8n、Dify 等低代码平台快速搭建和测试大模型应用工作流。成功推动产品由项目制向 SaaS 模式转型，制定 API 授权等多元化商业策略。',
-  ],
-  metrics: [
-    { value: 4, suffix: '款', label: '主导 AI 产品', description: '从 0 到 1 全流程孵化' },
-    { value: 96, suffix: '%+', label: 'ChatBI 准确率', description: 'NoETL 语义层数据问答' },
-    { value: 93, suffix: '%+', label: '军事情报准确率', description: 'RAG 智能问答系统' },
-    { value: 50, suffix: '万+', label: '训练语料生产', description: '中文金融长问句拆解数据集' },
+  englishName: 'Shuai Wang',
+  role: 'AI 产品经理',
+  field: '金融大模型与企业智能',
+  country: '中国',
+  location: '杭州',
+  intro:
+    '我在同花顺负责金融查询、模型评测和问财技能库建设。此前主导企业智能问数产品，帮助业务团队用自然语言查数据、做分析。',
+  strengths: [
+    ['产品设计', '从用户原问中识别业务需求，定义指标、设计交互，跟进研发与客户验收。'],
+    ['模型评测', '建设专项测试集，沿着问句、工具调用、取数结果和回答逐步定位问题。'],
+    ['工程实践', '有后端与算法研发经历，能用 RAG、智能体和工作流搭建原型并完成联调。'],
   ],
   experiences: [
     {
@@ -36,7 +19,7 @@ export const profile: Profile = {
       period: '2025.09 – 至今',
       location: '杭州',
       bullets: [
-        '负责金融 Benchmark、Aime Evals 和问财 SkillHub。另负责金融 NL2SQL 长问句拆解，设计 7 类逻辑算子规则，生产 50 万余条训练语料。',
+        '负责 FinQuery 复杂问句解析、金融 Benchmark 和问财 SkillHub，参与国内外 Aime Evals 评测平台建设。设计 7 类长问句逻辑算子规则，生产 50 万余条训练语料。',
       ],
     },
     {
@@ -53,18 +36,14 @@ export const profile: Profile = {
       role: 'Android 开发工程师',
       period: '2023.03 – 2023.05',
       location: '重庆',
-      bullets: [
-        '开发车机 Android 应用，负责界面交互、跨车型适配及上线后的性能优化。',
-      ],
+      bullets: ['开发车机 Android 应用，负责界面交互、跨车型适配及上线后的性能优化。'],
     },
     {
       company: '北京快手科技有限公司（实习）',
       role: '后端开发工程师',
       period: '2021.12 – 2022.06',
       location: '北京',
-      bullets: [
-        '参与商城、食堂及物联网中台后端开发，独立完成业务模块的开发、联调和上线。',
-      ],
+      bullets: ['参与商城、食堂及物联网中台后端开发，独立完成业务模块的开发、联调和上线。'],
     },
   ],
   education: [
@@ -73,7 +52,6 @@ export const profile: Profile = {
       degree: '硕士',
       major: '电子信息工程',
       period: '2020 - 2023',
-      tag: '985',
     },
     {
       school: '重庆理工大学',
@@ -84,26 +62,22 @@ export const profile: Profile = {
   ],
 }
 
-export const contactChannels: ContactChannel[] = [
+export const documents = [
+  { file: 'resume.pdf', label: '下载简历', name: '王帅-AI产品经理-简历.pdf' },
+  { file: 'resume-20250709.pdf', label: '2025 年 7 月原版 PDF', name: '王帅-AI产品经理-20250709.pdf' },
+]
+
+export const contactChannels = [
   {
     id: 'email',
     label: '邮箱',
-    value: PUBLIC_EMAIL,
-    href: `mailto:${PUBLIC_EMAIL}`,
-    icon: 'Mail',
+    value: (import.meta.env.VITE_PUBLIC_EMAIL || '').trim(),
+    scheme: 'mailto:',
   },
   {
     id: 'phone',
     label: '电话',
-    value: PUBLIC_PHONE,
-    href: `tel:${PUBLIC_PHONE}`,
-    icon: 'Phone',
+    value: (import.meta.env.VITE_PUBLIC_PHONE || '').trim(),
+    scheme: 'tel:',
   },
-  {
-    id: 'location',
-    label: '所在地',
-    value: '杭州 / 远程',
-    href: '#',
-    icon: 'MapPin',
-  },
-]
+].filter(({ value }) => value && !value.startsWith('['))
