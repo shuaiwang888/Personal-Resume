@@ -9,7 +9,7 @@ const screenshot = (work: Work, thumbnail = false) =>
 
 function WorkLink({ work }: { work: Work }) {
   if (!work.url) return null
-  const label = work.linkLabel ?? '打开作品'
+  const label = '打开作品'
   return (
     <a
       className="work-link"

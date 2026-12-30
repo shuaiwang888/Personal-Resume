@@ -33,7 +33,7 @@ npm run dev
 | [projects.ts](src/data/projects.ts) | 同花顺 5 个项目的职责、做法、指标、评测、技能示例和指标运营统计 |
 | [architecture.ts](src/data/architecture.ts) | FinQuery 互动版的分区、节点、连线、六层归因和示例问句 |
 | [earlierProjects.ts](src/data/earlierProjects.ts) | 2 个企业项目的卡片与案例详情，3 个可展开的早期项目 |
-| [works.ts](src/data/works.ts) | 6 个个人作品、筛选类别、负责内容、做法、交付成果和外链 |
+| [works.ts](src/data/works.ts) | 5 个个人作品、筛选类别、负责内容、做法、交付成果和外链 |
 | [nav.ts](src/data/nav.ts) | 导航顺序与锚点 |
 
 - **在岗项目**支持鼠标、触屏和键盘操作。使用左右方向键切换，Home 和 End 跳到首项和末项。可直接分享 `#finquery`、`#benchmark`、`#evals`、`#skillhub`、`#fin-index`。

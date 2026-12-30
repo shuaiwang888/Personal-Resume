@@ -11,7 +11,6 @@ export interface Work {
   details: Record<'负责内容' | '具体做法' | '交付成果', string>
   tech: string[]
   url?: string
-  linkLabel?: string
 }
 
 export const works: Work[] = [
@@ -88,21 +87,5 @@ export const works: Work[] = [
     },
     tech: ['LangGraph', 'Docling', 'BGE-M3', 'ChromaDB'],
     url: 'https://github.wsllm.top/AI-Chatbot/#/chat',
-  },
-  {
-    id: 'appstore-blog',
-    title: 'appStore-Blog',
-    group: 'AI 应用',
-    category: '技术写作',
-    caption: '从选题和参考资料起草技术文章，边编辑 Markdown 边预览排版。',
-    screenshotAlt: 'AI 写作台，左侧输入主题和参考资料，右侧预览文章',
-    details: {
-      负责内容: '设计并开发技术博客的 AI 起草、Markdown 编辑、图表预览和草稿恢复功能。',
-      具体做法: '在「AI 生成」中接收选题和参考资料，把生成的初稿放入编辑器。编辑时同步渲染代码块和 Mermaid 图表，并将草稿保存在本地。',
-      交付成果: '作者可以在同一页面修改初稿、检查代码排版和流程图，意外退出后可恢复本地草稿继续写作。',
-    },
-    tech: ['Markdown', 'Mermaid'],
-    url: 'https://github.wsllm.top/appStore-Blog/',
-    linkLabel: '打开博客',
   },
 ]
