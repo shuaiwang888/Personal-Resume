@@ -24,6 +24,12 @@
 .project-brief h3 { margin: 12px 0; font-size: clamp(23px, 1.95vw, 31px); letter-spacing: -.03em; }
 .project-brief p, .previous p, .detail-row p { font-size: 15px; color: var(--muted); line-height: 1.8; text-wrap: pretty; }
 .project-metrics { display: flex; justify-content: space-between; margin: 23px 0 14px; padding-right: 3%; gap: 7px; }
+.project-metrics:has(> div:nth-child(4)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+  padding: 0;
+}
 .project-metrics > div { display: flex; flex-direction: column-reverse; gap: 4px; }
 .project-metrics dt { font-size: 13px; color: var(--muted); }
 .project-metrics dd { font-size: clamp(25px, 2.22vw, 34px); font-weight: 640; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.04em; }

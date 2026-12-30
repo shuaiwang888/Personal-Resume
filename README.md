@@ -2,7 +2,7 @@
 
 个人简历与作品集，聚焦金融大模型与企业智能。网页是 React 19、TypeScript 6 和 Vite 8 构建的单页应用，使用原生 CSS、Lucide 图标和浏览器自带的对话框。支持手机、平板、桌面与深浅色切换。
 
-[访问 GitHub Pages](https://shuaiwang888.github.io/Personal-Resume/)
+[访问线上简历](https://github.wsllm.top/Personal-Resume/)
 
 ## 本地开发
 
